@@ -44,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
@@ -87,22 +88,29 @@ fun AsStudioLogoMark(
     modifier: Modifier = Modifier
 ) {
     val ext = LocalVoxMakerColors.current
-    val badgeSize = if (compact) 34.dp else 52.dp
+    val badgeSize = if (compact) 32.dp else 50.dp
+    val iconPadding = if (compact) 3.dp else 5.dp
     Surface(
         modifier = modifier.size(badgeSize),
-        shape = CircleShape,
-        color = Color.White,
+        shape = if (compact) RoundedCornerShape(10.dp) else RoundedCornerShape(15.dp),
+        color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, ext.borderSubtle),
-        shadowElevation = if (compact) 1.dp else 2.dp
+        shadowElevation = if (compact) 0.dp else 1.dp
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.ic_logo_as_studio),
-            contentDescription = "As Studio logo",
-            contentScale = ContentScale.Crop,
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .clip(CircleShape)
-        )
+                .padding(iconPadding),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_logo_as_studio),
+                contentDescription = "As Studio logo",
+                contentScale = ContentScale.Fit,
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
+                modifier = Modifier.fillMaxSize()
+            )
+        }
     }
 }
 

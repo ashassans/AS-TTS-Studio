@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -53,9 +54,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
-import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
@@ -66,10 +66,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -220,163 +223,120 @@ fun AsTtsStudioRootApp(factory: VoxMakerViewModelFactory) {
         drawerContent = {
             ModalDrawerSheet(
                 drawerContainerColor = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.width(276.dp)
+                modifier = Modifier.width(244.dp)
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
                         .statusBarsPadding()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 12.dp, vertical = 10.dp)
+                        .padding(horizontal = 10.dp, vertical = 8.dp)
                 ) {
-                    // ElevenLabs-style Drawer Header with white As Studio Logo
+                    // ElevenLabs-style Compact Drawer Header with white As Studio Logo
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 6.dp),
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         AsStudioLogoMark(compact = true)
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(8.dp))
                         Text(
                             text = "As Studio",
-                            style = MaterialTheme.typography.titleMedium,
+                            style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(
                             onClick = { scope.launch { drawerState.close() } },
-                            modifier = Modifier.size(34.dp)
+                            modifier = Modifier.size(30.dp)
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Outlined.ViewSidebar,
                                 contentDescription = "Close sidebar",
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(16.dp)
                             )
                         }
                     }
 
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(6.dp))
 
                     // Primary Sections
                     listOf(SideNavSection.HOME, SideNavSection.VOICES, SideNavSection.TTS, SideNavSection.HISTORY).forEach { section ->
                         val selected = currentRoute == section.route
-                        NavigationDrawerItem(
+                        CompactSidebarItem(
+                            label = section.title,
+                            icon = if (selected) section.selectedIcon else section.unselectedIcon,
                             selected = selected,
                             onClick = { navigateTo(section.route) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (selected) section.selectedIcon else section.unselectedIcon,
-                                    contentDescription = section.title,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = section.title,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
-                                )
-                            },
-                            shape = RoundedCornerShape(10.dp),
-                            colors = NavigationDrawerItemDefaults.colors(
-                                selectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                                unselectedContainerColor = MaterialTheme.colorScheme.surface
-                            ),
-                            modifier = Modifier
-                                .height(46.dp)
-                                .padding(vertical = 1.dp)
-                                .testTag(section.testTag)
+                            testTag = section.testTag
                         )
                     }
 
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(8.dp))
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(8.dp))
 
                     Text(
                         text = "Studio",
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp)
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
                     )
 
-                    val drawerItemColors = NavigationDrawerItemDefaults.colors(
-                        selectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                        unselectedContainerColor = MaterialTheme.colorScheme.surface
-                    )
-
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Voice Clone",
+                        icon = Icons.Outlined.PersonAdd,
                         selected = false,
                         onClick = {
                             openCloneOnVoicesEnter = true
                             navigateTo(Routes.VOICES)
-                        },
-                        icon = { Icon(Icons.Outlined.PersonAdd, null, modifier = Modifier.size(18.dp)) },
-                        label = { Text("Voice Clone", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = drawerItemColors,
-                        modifier = Modifier.height(44.dp).padding(vertical = 1.dp)
+                        }
                     )
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Multi-Speaker",
+                        icon = Icons.Outlined.Groups,
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
                             drawerInitialTool = "multispeaker"
-                        },
-                        icon = { Icon(Icons.Outlined.Groups, null, modifier = Modifier.size(18.dp)) },
-                        label = { Text("Multi-Speaker", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = drawerItemColors,
-                        modifier = Modifier.height(44.dp).padding(vertical = 1.dp)
+                        }
                     )
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Pronunciation",
+                        icon = Icons.Outlined.Spellcheck,
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
                             drawerInitialTool = "dictionary"
-                        },
-                        icon = { Icon(Icons.Outlined.Spellcheck, null, modifier = Modifier.size(18.dp)) },
-                        label = { Text("Pronunciation", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = drawerItemColors,
-                        modifier = Modifier.height(44.dp).padding(vertical = 1.dp)
+                        }
                     )
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Templates",
+                        icon = Icons.Outlined.Description,
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
                             drawerInitialTool = "templates"
-                        },
-                        icon = { Icon(Icons.Outlined.Description, null, modifier = Modifier.size(18.dp)) },
-                        label = { Text("Templates", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = drawerItemColors,
-                        modifier = Modifier.height(44.dp).padding(vertical = 1.dp)
+                        }
                     )
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Projects",
+                        icon = Icons.Outlined.FolderOpen,
                         selected = false,
                         onClick = {
                             historyViewModel.setTab(HistoryTab.PROJECTS)
                             navigateTo(Routes.HISTORY)
-                        },
-                        icon = { Icon(Icons.Outlined.FolderOpen, null, modifier = Modifier.size(18.dp)) },
-                        label = { Text("Projects", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = drawerItemColors,
-                        modifier = Modifier.height(44.dp).padding(vertical = 1.dp)
+                        }
                     )
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Queue",
+                        icon = Icons.AutoMirrored.Outlined.QueueMusic,
                         selected = false,
                         onClick = {
                             scope.launch { drawerState.close() }
                             showDrawerQueueSheet = true
-                        },
-                        icon = { Icon(Icons.AutoMirrored.Outlined.QueueMusic, null, modifier = Modifier.size(18.dp)) },
-                        label = { Text("Queue", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = drawerItemColors,
-                        modifier = Modifier.height(44.dp).padding(vertical = 1.dp)
+                        }
                     )
 
                     Spacer(Modifier.weight(1f))
@@ -384,23 +344,12 @@ fun AsTtsStudioRootApp(factory: VoxMakerViewModelFactory) {
                     Spacer(Modifier.height(6.dp))
 
                     val settingsSelected = currentRoute == Routes.SETTINGS
-                    NavigationDrawerItem(
+                    CompactSidebarItem(
+                        label = "Settings",
+                        icon = if (settingsSelected) SideNavSection.SETTINGS.selectedIcon else SideNavSection.SETTINGS.unselectedIcon,
                         selected = settingsSelected,
                         onClick = { navigateTo(Routes.SETTINGS) },
-                        icon = {
-                            Icon(
-                                imageVector = if (settingsSelected) SideNavSection.SETTINGS.selectedIcon else SideNavSection.SETTINGS.unselectedIcon,
-                                contentDescription = "Settings",
-                                modifier = Modifier.size(18.dp)
-                            )
-                        },
-                        label = { Text("Settings", style = MaterialTheme.typography.bodyMedium) },
-                        shape = RoundedCornerShape(10.dp),
-                        colors = NavigationDrawerItemDefaults.colors(
-                            selectedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            unselectedContainerColor = MaterialTheme.colorScheme.surface
-                        ),
-                        modifier = Modifier.height(46.dp).testTag(SideNavSection.SETTINGS.testTag)
+                        testTag = SideNavSection.SETTINGS.testTag
                     )
                 }
             }
@@ -624,3 +573,50 @@ fun AsTtsStudioRootApp(factory: VoxMakerViewModelFactory) {
         )
     }
 }
+
+@Composable
+private fun CompactSidebarItem(
+    label: String,
+    icon: ImageVector,
+    selected: Boolean,
+    onClick: () -> Unit,
+    testTag: String? = null
+) {
+    val bgColor = if (selected) MaterialTheme.colorScheme.surfaceVariant else Color.Transparent
+    val contentColor = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
+    Surface(
+        shape = RoundedCornerShape(8.dp),
+        color = bgColor,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 1.dp)
+            .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(38.dp)
+                .padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = label,
+                tint = contentColor,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(Modifier.width(10.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                color = contentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+

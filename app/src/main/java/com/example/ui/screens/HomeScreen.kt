@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +16,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,9 +43,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +60,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ui.components.AsStudioLogoMark
 import com.example.ui.state.StudioViewModel
@@ -93,19 +100,11 @@ fun HomeScreen(
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(14.dp))
 
             AsStudioLogoMark(compact = false)
-            Spacer(Modifier.height(10.dp))
-            Text(
-                text = "As Studio",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onBackground
-            )
 
-            Spacer(Modifier.height(18.dp))
+            Spacer(Modifier.height(22.dp))
 
             if (state.errorMessage != null) {
                 Surface(
@@ -319,44 +318,129 @@ fun HomeScreen(
 
             Spacer(Modifier.height(28.dp))
 
-            // ElevenLabs-style Featured Studio Banner Card (Minimal Text)
-            Box(
+            // ElevenLabs-style Featured Studio Slides Carousel
+            val slides = remember(onOpenTts, onOpenVoiceClone, onOpenTtsWithAi, onOpenSpeakers) {
+                listOf(
+                    HomePromoSlide(
+                        title = "As Studio",
+                        ctaLabel = "Open Studio",
+                        gradient = listOf(Color(0xFF1F2937), Color(0xFF7C2D12), Color(0xFF065F46)),
+                        testTag = "home_open_studio_button",
+                        onClick = onOpenTts
+                    ),
+                    HomePromoSlide(
+                        title = "Voice Clone",
+                        ctaLabel = "Clone Voice",
+                        gradient = listOf(Color(0xFF0F172A), Color(0xFF1D4ED8), Color(0xFF0E7490)),
+                        testTag = "home_slide_clone_button",
+                        onClick = onOpenVoiceClone
+                    ),
+                    HomePromoSlide(
+                        title = "AI Script & Tags",
+                        ctaLabel = "Try AI",
+                        gradient = listOf(Color(0xFF18181B), Color(0xFF4338CA), Color(0xFF6D28D9)),
+                        testTag = "home_slide_ai_button",
+                        onClick = onOpenTtsWithAi
+                    ),
+                    HomePromoSlide(
+                        title = "Multi-Speaker",
+                        ctaLabel = "Open Speakers",
+                        gradient = listOf(Color(0xFF271710), Color(0xFF9A3412), Color(0xFFB45309)),
+                        testTag = "home_slide_speakers_button",
+                        onClick = onOpenSpeakers
+                    )
+                )
+            }
+            val pagerState = rememberPagerState(pageCount = { slides.size })
+            val scope = rememberCoroutineScope()
+
+            LaunchedEffect(pagerState.settledPage, pagerState.isScrollInProgress) {
+                if (!pagerState.isScrollInProgress) {
+                    delay(5000)
+                    val nextPage = (pagerState.settledPage + 1) % slides.size
+                    pagerState.animateScrollToPage(nextPage)
+                }
+            }
+
+            HorizontalPager(
+                state = pagerState,
+                pageSpacing = 12.dp,
+                contentPadding = PaddingValues(horizontal = 0.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(
-                        Brush.linearGradient(
-                            listOf(
-                                Color(0xFF1F2937),
-                                Color(0xFF7C2D12),
-                                Color(0xFF065F46)
-                            )
-                        )
-                    )
-                    .clickable(onClick = onOpenTts)
-                    .padding(horizontal = 22.dp, vertical = 22.dp)
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    .testTag("home_promo_pager")
+            ) { page ->
+                val slide = slides[page]
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(Brush.linearGradient(slide.gradient))
+                        .clickable(onClick = slide.onClick)
+                        .padding(horizontal = 22.dp, vertical = 20.dp)
                 ) {
-                    Text(
-                        text = "As Studio",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    Button(
-                        onClick = onOpenTts,
-                        shape = RoundedCornerShape(10.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = Color.White,
-                            contentColor = Color(0xFF111827)
-                        ),
-                        modifier = Modifier.testTag("home_open_studio_button")
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
                     ) {
-                        Text("Open Studio", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                        Text(
+                            text = slide.title,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 12.dp)
+                        )
+                        Button(
+                            onClick = slide.onClick,
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Color.White,
+                                contentColor = Color(0xFF111827)
+                            ),
+                            modifier = Modifier.testTag(slide.testTag)
+                        ) {
+                            Text(
+                                text = slide.ctaLabel,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold
+                            )
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(10.dp))
+
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                repeat(slides.size) { index ->
+                    val isSelected = pagerState.currentPage == index
+                    Box(
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .clickable {
+                                scope.launch { pagerState.animateScrollToPage(index) }
+                            }
+                            .padding(horizontal = 4.dp, vertical = 6.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .height(6.dp)
+                                .width(if (isSelected) 18.dp else 6.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (isSelected) MaterialTheme.colorScheme.onBackground
+                                    else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.28f)
+                                )
+                        )
                     }
                 }
             }
@@ -365,6 +449,14 @@ fun HomeScreen(
         }
     }
 }
+
+private data class HomePromoSlide(
+    val title: String,
+    val ctaLabel: String,
+    val gradient: List<Color>,
+    val testTag: String,
+    val onClick: () -> Unit
+)
 
 private data class HomeShortcut(
     val label: String,
