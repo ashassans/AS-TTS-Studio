@@ -1,0 +1,6 @@
+{
+  "name": "As Studio",
+  "description": "Clean light-first AI Text-to-Speech Studio with ElevenLabs-inspired Home, Side Panel navigation, AI expression tagging, and dynamic model/voice selection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

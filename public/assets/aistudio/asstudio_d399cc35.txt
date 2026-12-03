@@ -1,0 +1,428 @@
+Build a Complete Premium Android TTS Studio App — VoxMaker AI
+
+Build a fully functional, premium-quality Android application named VoxMaker AI. This is a personal-use AI Text-to-Speech (TTS) Studio powered by my own Unified AI Gateway, which supports multiple AI providers, text-generation models, TTS models, and voice endpoints.
+
+The application must be fully functional, not just a UI prototype or static mockup.
+
+1. Core Requirements
+
+- Android application.
+- Premium, modern, dark-first UI.
+- No login or registration.
+- No cloud database or user account system.
+- No payment, subscription, or credit system.
+- No admin panel.
+- No unnecessary backend.
+- Store settings, prompts, favorites, projects, and history locally on the device.
+- Use my existing Unified Gateway for all AI and TTS requests.
+- Support dynamically available providers and models.
+- Keep the architecture modular and easy to extend.
+
+2. Main Navigation
+
+Create four main navigation sections:
+
+1. Studio
+2. Voices
+3. History
+4. Settings
+
+Use a premium bottom navigation bar with modern icons and subtle animations.
+
+3. Studio — Main Workspace
+
+This is the primary screen of the application.
+
+Include:
+
+- Large script input editor.
+- Paste text button.
+- Clear text button.
+- Character counter.
+- Word counter.
+- Copy text button.
+- Import TXT file.
+- Automatic text formatting.
+- Paragraph separation.
+- Manual expression tag insertion.
+- Undo and redo.
+- Original and enhanced script management.
+
+Add two prominent actions:
+
+- AI Enhance
+- Generate TTS
+
+The workflow should be:
+
+Paste Script → Enhance Script → Select Voice → Configure Settings → Generate → Play → Download.
+
+4. AI Script Expression Enhancer
+
+This is one of the most important features.
+
+Allow users to paste a normal script and use a separate AI text-generation model to enhance it with expressive voice instructions.
+
+Users must be able to select any available text AI model from my Unified Gateway.
+
+Provide a custom instruction input field where users can describe exactly how they want the script enhanced.
+
+Example custom instruction:
+
+"Add appropriate emotional expressions throughout the script. Use angry expressions where the character is angry, sad expressions where sadness is appropriate, and happy expressions for joyful dialogue. Add natural pauses where necessary. Preserve the original meaning and dialogue."
+
+Example input:
+
+তুমি এখানে কেন এসেছ?
+আমি তোমাকে অনেকদিন ধরে খুঁজছি।
+আজ আমার খুব ভালো লাগছে।
+
+Example enhanced output:
+
+[angry] তুমি এখানে কেন এসেছ?
+
+[sad] আমি তোমাকে অনেকদিন ধরে খুঁজছি।
+
+[happy] আজ আমার খুব ভালো লাগছে।
+
+Expression Support
+
+Support expressions such as:
+
+- [angry]
+- [sad]
+- [happy]
+- [excited]
+- [whispering]
+- [shouting]
+- [fearful]
+- [curious]
+- [sarcastic]
+- [calm]
+- [laughing]
+- [crying]
+- [surprised]
+- [serious]
+- [disappointed]
+- [confident]
+- [nervous]
+- [pause]
+
+These are examples, not guaranteed universal TTS commands. Preserve or adapt them according to the selected TTS model's supported syntax.
+
+Enhancer Settings
+
+- Text AI Model Selector.
+- Custom Instructions.
+- System Prompt Editor.
+- Expression Intensity.
+- Automatic Emotion Detection.
+- Dialogue-wise Expression.
+- Character-wise Expression.
+- Preserve Original Meaning toggle.
+- Preserve Original Language toggle.
+- Custom Temperature where supported.
+- Max Output Tokens where supported.
+- Enhance Again.
+- Undo Enhancement.
+- Compare Original vs Enhanced.
+- Copy Enhanced Script.
+- Replace Original Script.
+
+IMPORTANT: The enhancer must not unnecessarily rewrite, shorten, translate, or remove dialogue. Its primary job is to add appropriate expressions and improve delivery instructions.
+
+5. Multi-Provider TTS Engine
+
+Integrate my existing Unified AI Gateway.
+
+Do not hardcode provider names, model IDs, or voice IDs.
+
+The application must dynamically retrieve available providers, models, and voices through the Gateway's available endpoints.
+
+Features:
+
+- Dynamic Provider List.
+- Dynamic TTS Model List.
+- Dynamic Voice List.
+- Provider Search.
+- Model Search.
+- Voice Search.
+- Voice Preview.
+- Favorite Voices.
+- Recently Used Voices.
+- Provider Switching.
+- Model Information.
+- Voice Information.
+- Custom Model Selection.
+
+Support different providers and models without requiring application code changes whenever new models become available through the Gateway.
+
+6. Voice Library
+
+Create a dedicated Voice Library screen.
+
+Include:
+
+- All Available Voices.
+- Provider Filters.
+- Language Filters.
+- Gender Filters when available.
+- Voice Search.
+- Voice Preview.
+- Favorite Voices.
+- Recently Used Voices.
+- Voice Details.
+- Model Details.
+
+Show voice metadata only when returned by the API.
+
+Do not invent voice information or availability.
+
+7. Advanced TTS Settings
+
+Provide configurable settings based on the selected model's supported parameters.
+
+Possible settings:
+
+- Language.
+- Speed.
+- Pitch.
+- Stability.
+- Similarity.
+- Style.
+- Emotion.
+- Speaker.
+- Output Format.
+- Sample Rate.
+- Streaming Mode.
+- Provider-specific Parameters.
+- Custom JSON Parameters.
+
+IMPORTANT: Each model has different capabilities. Dynamically show supported settings and hide unsupported parameters.
+
+Allow users to save different settings as local presets.
+
+8. Audio Generation
+
+Implement a complete TTS generation workflow.
+
+Features:
+
+- Generate Speech.
+- Loading Progress.
+- Generation Status.
+- Cancel Generation when supported.
+- Retry Failed Requests.
+- Regenerate Audio.
+- Automatic Chunking for long scripts.
+- Background Generation.
+- Batch Generation.
+- Multiple Generation Queue.
+- Proper Error Messages.
+- Preserve Generated Audio Locally.
+
+For long scripts, split text into appropriate chunks while preserving paragraph order and expression tags.
+
+Allow the user to generate chunks individually or as a complete script.
+
+If multiple audio chunks are generated, allow sequential playback without requiring a separate audio editing interface.
+
+9. Audio Player
+
+Create a premium audio player.
+
+Features:
+
+- Play.
+- Pause.
+- Stop.
+- Seek Bar.
+- Current Time.
+- Total Duration.
+- Playback Speed.
+- Volume.
+- Download.
+- Share.
+- Regenerate.
+
+Support available audio formats such as MP3 and WAV.
+
+Do not build an advanced audio editor, waveform editing tool, timeline editor, trimming tool, or audio merging interface.
+
+10. Local History and Projects
+
+Everything must be stored locally on the Android device.
+
+Include:
+
+- Generated Audio History.
+- Saved Scripts.
+- Saved Projects.
+- Favorite Voices.
+- Saved Enhancer Instructions.
+- Custom Prompt Presets.
+- Recent Models.
+- Recently Used Providers.
+- Last Used Settings.
+
+Allow users to:
+
+- Rename projects.
+- Delete projects.
+- Reopen saved scripts.
+- Regenerate previous scripts.
+- Replay previous audio.
+- Export and import local settings and project backups.
+
+Use suitable local storage and file management. No remote database is required.
+
+11. Additional Features
+
+Include these useful advanced features:
+
+- Multi-Speaker Dialogue Support.
+- Character-wise Voice Assignment.
+- Voice Comparison.
+- Translation using text AI models.
+- Text Correction.
+- Pronunciation Dictionary.
+- SSML Support where compatible.
+- Script Templates.
+- Custom Expression Presets.
+- Find and Replace.
+- Auto Paragraph Formatting.
+- TXT Import and Export.
+- Raw API Response Viewer.
+- API Request Debugging.
+- Generation Queue Manager.
+
+Do not clutter the main Studio screen. Keep advanced features accessible through dedicated sections or expandable settings.
+
+12. Unified Gateway Configuration
+
+Create a dedicated Gateway Settings screen.
+
+Allow users to configure:
+
+- Gateway Base URL.
+- API Key.
+- Provider Selection.
+- Model Discovery.
+- Voice Endpoint.
+- Text Generation Endpoint.
+- Custom Endpoint Configuration where needed.
+- Connection Test.
+- Refresh Providers.
+- Refresh Models.
+- Refresh Voices.
+
+Store sensitive API credentials securely on the device using Android Keystore-backed encrypted storage.
+
+Never expose API keys in logs, error messages, UI debug output, or exported project files.
+
+Do not assume a specific Gateway API response format.
+
+First inspect the configured Gateway API documentation or allow the user to provide endpoint specifications. Build a flexible API integration layer that maps actual response formats into the application's internal models.
+
+Support different request and response structures through provider-specific adapters.
+
+Do not make fake API calls or display mock data as real provider results.
+
+13. UI and Design Requirements
+
+Create a visually impressive premium application.
+
+Design direction:
+
+- Dark charcoal background.
+- Deep purple and violet accents.
+- Subtle gradients.
+- Rounded cards.
+- Modern typography.
+- Clean spacing.
+- Minimal visual clutter.
+- Smooth transitions.
+- Premium buttons.
+- Elegant loading animations.
+- Beautiful audio player.
+- Responsive layouts.
+
+Create a consistent design system for all screens.
+
+Provide both Dark Mode and Light Mode.
+
+The app should look like a polished professional AI product, not a basic utility application.
+
+14. Settings Screen
+
+Include:
+
+- Gateway Configuration.
+- Theme Selection.
+- Default TTS Provider.
+- Default TTS Model.
+- Default Voice.
+- Default Enhancer Model.
+- Default Expression Instructions.
+- Default Audio Format.
+- Default Generation Settings.
+- Local Storage Management.
+- Clear History.
+- Export Backup.
+- Import Backup.
+- About Application.
+
+15. Technical Quality Requirements
+
+- Use a modular, maintainable architecture.
+- Keep UI, business logic, API integration, and local storage separated.
+- Use asynchronous network operations.
+- Avoid blocking the main UI thread.
+- Handle API timeouts and network failures.
+- Implement proper cancellation where supported.
+- Implement retry handling.
+- Prevent accidental duplicate generation requests.
+- Use secure credential storage.
+- Handle large scripts efficiently.
+- Handle app lifecycle changes safely.
+- Preserve generation status across app restarts where possible.
+- Implement proper audio resource management.
+- Ensure smooth performance on modern Android devices.
+
+Do not introduce unnecessary dependencies or complicated infrastructure.
+
+16. Important Restrictions
+
+Do NOT implement:
+
+- Login or registration.
+- User accounts.
+- Cloud database.
+- Subscription system.
+- Payment gateway.
+- Credit management.
+- Admin dashboard.
+- Social features.
+- Online community.
+- Audio editing timeline.
+- Unnecessary backend services.
+
+This is a personal-use application. Keep it simple internally but powerful in functionality.
+
+17. Final Expected Result
+
+Build a complete, working Android application with all major screens, navigation, local storage, Gateway integration, dynamic model discovery, voice selection, AI Script Expression Enhancement, TTS generation, audio playback, and downloading.
+
+Prioritize these three core experiences:
+
+1. Multi-Provider TTS: Access multiple TTS providers and voice models through my Unified Gateway.
+2. AI Expression Enhancer: Convert ordinary scripts into expressive, voice-ready scripts using a separately selectable text AI model.
+3. Seamless Studio Workflow: Paste → Enhance → Select Voice → Generate → Listen → Download.
+
+The application must be genuinely usable, with working functionality rather than placeholder buttons.
+
+Before implementation, inspect the available project environment and actual Unified Gateway API documentation. If any API specification is missing, ask me for the required details instead of inventing endpoints or response formats.
+
+Build the application incrementally, test each major feature, fix errors, and maintain a consistent premium design throughout.
+
+Final vision: VoxMaker AI — A complete personal multi-provider AI Voice Studio in one Android app.
